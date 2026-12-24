@@ -1,198 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="jquery-3.6.3.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
-    <title>Studio Now</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Studio Now — portfólio conceitual de design gráfico, identidade visual e movimento, com composições originais em CSS.">
+  <title>Studio Now | Cor, forma e movimento</title>
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="app.js" defer></script>
 </head>
-<body>
-    <div  id="div1">
-        <div>
-            <img id="logoimagem"  style=" width: 130px; height: 180px; position: fixed; z-index: 999; top:0; left:0; margin-top: -30px; margin-left: -30PX;" src="mg.png" alt="">
-          </div>
-          <div>
-            <nav id="menu">
-              <h2 class="menutit"><a class="menua" href="#logo">Home</a>
-              </h2>
-              <h2 class="menutit"><a class="menua" href="#sobre">About</a>
-              </h2>
-              <h2 class="menutit"><a class="menua" href="#projetos">Studio</a>
-              </h2>
-              <h2 class="menutit" ><a class="menua" href="#contatos">Contato</a>
-              </h2>
-            </nav>
-          </div>
-    </div>
-    <div id="div2" class="panel panel-one">
-        <div class="panel-inner">
-            <div >
-              <img id="logo" src="
-              logo1.png" alt="">
-              <img id="logoresp" src="logoresposivo.png" alt="">
-              <img id="logoquad" src="logoquad.png" alt="">
-              </div>
-        </div>
-    </div>
-
-    <div id="div3" class="panel panel-rosa">
-        <div class="panel-inner">
-            <div style="margin-top:3vh;">
-                <h2 id="projetos" style="font-family: 'cout', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; padding:10px;letter-spacing: 8px; color: white;margin-left:80px">Propagandas</h2>
-                </div>
-                <div class="slide1" style="position: relative; max-width: 700px; margin: 0 auto;">
-                    <img class="imgcartao" style="width: 100%; height: 650px;" src="" alt="">
-                </div>
-
-        </div>
-    </div>
-    <div id="div4" class="panel panel-verde">
-        <div class="panel-inner">
-            <h2 style="color: white; margin-left:80px;margin-top: 3vh;font-family: 'buta','Times New Roman', Times, serif;font-size: 45px;">Cartões & Logos</h2>
-
-            <div class="slide" style="position: relative; max-width: 700px; margin: 0 auto;">
-                <img class="imgcartao" style="width: 100%; height: 650px;" src="" alt="">
+<body id="inicio">
+  <a class="skip" href="#projetos">Pular para as composições</a>
+  <header>
+    <a class="brand" href="#inicio">NOW<span>.</span><small>STUDIO</small></a>
+    <nav aria-label="Navegação principal"><a href="#projetos">Estudos</a><a href="#motion">Movimento</a><a href="#sobre">Sobre</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">STUDIO NOW / PROJETO CONCEITUAL</p>
+        <h1>Cor.<br>Forma.<br><em>Movimento.</em></h1>
+        <p class="intro">Um laboratório visual de design gráfico. Explore como formas, contrastes e ritmos transformam uma composição.</p>
+        <a class="button" href="#projetos">Explorar estudos</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div><div class="art-orb"></div><div class="art-block"></div><div class="art-ring"></div>
+        <span>N<span>O</span>W.</span><small>ESTUDO VISUAL Nº 01</small>
+      </div>
+    </section>
+    <section class="section" id="projetos">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / PORTFÓLIO CONCEITUAL</p><h2>Estudos de design</h2></div>
+        <p>Peças ilustrativas desenvolvidas em HTML e CSS para demonstrar os princípios do projeto original. Não representam clientes, trabalhos contratados ou campanhas reais.</p>
+      </div>
+      <div class="gallery">
+        <article class="card">
+          <div class="poster visual" aria-hidden="true"><div class="poster-circle"></div><span>FORMA<br><i>EM FOCO.</i></span><small>ESTUDO / 01</small></div>
+          <div class="card-copy"><p class="label">PUBLICIDADE · COMPOSIÇÃO</p><h3>Forma em foco</h3><p>Estudo de hierarquia visual, tipografia e contraste em um cartaz abstrato.</p></div>
+        </article>
+        <article class="card">
+          <div class="identity visual" aria-hidden="true"><div class="identity-card"><span>n<span class="dot">.</span></span><small>ESTÚDIO CONCEITUAL</small></div><div class="identity-card second"><div class="identity-mark"></div><small>01 / IDENTIDADE</small></div></div>
+          <div class="card-copy"><p class="label">IDENTIDADE VISUAL · CARTÕES</p><h3>Uma marca, várias formas</h3><p>Exercício de consistência gráfica aplicado a cartões conceituais, sem dados pessoais.</p></div>
+        </article>
+        <article class="card">
+          <div class="color visual" aria-hidden="true"><div></div><div></div><div></div><span>RITMO<br>DE COR.</span></div>
+          <div class="card-copy"><p class="label">DIREÇÃO DE ARTE · COR</p><h3>Ritmo de cor</h3><p>Composição geométrica em que blocos e intervalos definem o ritmo visual.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="motion-section" id="motion">
+      <div class="motion-copy">
+        <p class="eyebrow">02 / INTERAÇÃO</p>
+        <h2>O movimento muda a percepção.</h2>
+        <p>Experimente paletas e uma animação geométrica. O movimento só é iniciado por você e pode ser interrompido a qualquer momento.</p>
+        <div id="controls" hidden>
+          <fieldset><legend>Paleta de cores</legend>
+            <div class="swatches">
+              <button type="button" data-palette="solar" class="swatch solar" aria-pressed="true">Solar</button>
+              <button type="button" data-palette="violet" class="swatch violet" aria-pressed="false">Violeta</button>
+              <button type="button" data-palette="ocean" class="swatch ocean" aria-pressed="false">Oceano</button>
             </div>
-
+          </fieldset>
+          <button id="toggle" class="button" type="button" aria-pressed="false">Iniciar movimento</button>
+          <p id="status" role="status" aria-live="polite">Paleta Solar. Movimento pausado.</p>
         </div>
-    </div>
-    <div id="div5" class="panel panel-vermelho">
-        <div class="panel-inner">
-            <div style="margin-left: 100px; color: white; margin-top: 3vh; font-family: 'desi','Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;font-size: 20px;">
-            <h3 style="font-size: 80px;">Design Motion</h3>
-            <p >O mais inovador modelo de designer gráfico!</p>
-            <p >Onde formas ganham movimento, as cores criam vida, através de efeitos leves e pontuais.</p>
-            </div>
-            <div><video style="width: 100%;
-                height: 500px;" autoplay loop muted src="designmotion.mp4"></video></div>
-        </div>
-    </div>
-    <div id="div6" class="panel panel-amarelo">
-        <div class="panel-inner" style="display: flex; flex-wrap: wrap;">
-            <div id="palavras">
-                <h1 class="complete">Color</h1>
-                <h1 class="complete">Efect</h1>
-                <h1 class="complete">Forms</h1>
-            </div>
-            <div class="about">
-                <h1 id="sobre" style="margin-left: 20px;padding: 20px;letter-spacing: 4px; font-family: 'hello','Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">NOW</h1>
-                <p id="para1">Unindo os conceitos de psicologia das cores, efeitos de motion design e formas geométricas, criamos um novo e moderno modelo, de Designer Gráfico onde ilustrações não são apenas imagens, imagens se tornam conteúdo e textos, criam vida.</p>
-                <h6 id="para2">Não perca tempo, o mundo continua a girar e sua empresa não pode parar, 87% dos consumidores fazem compras online, e outros 75% usam as redes sociais para buscar produtos, torne sua empresa, produto ou serviço visível.</h6>
-                <DIV style="display: flex;">
-                    <h2  style="padding: 20px; font-family: 'moly', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">Faça parte da ... <h1 style="padding: 16px; letter-spacing: 4px; font-family: 'hello','Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">NOW</h1></h2>
-                </DIV>
-            </div>
-
-        </div>
-    </div>
-    <div id="div7" class="panel panel-blue">
-        <div class="panel-inner" style="margin:0 auto; padding: 40px;">
-            <h3 id="contato" class="footer">Let´s go work together</h3>
-            <h6 class="textofooter">Necessita de um novo projeto ou reestruturação do antigo? Entre em contato conosco, será um prazer tornar seu sonho ou trabalho em realidade!</h6>
-            <h2 class="decoremail"><a class="email" href="">nowmgtech@gmail.com</a>
-            </h2>
-            <div  id="contatos">
-                <div class="linkdecor"><a class="links" href="">Instagram</a></div>
-                <div class="linkdecor"><a class="links" href="">Linkedn</a></div>
-                <div class="linkdecor"><a class="links" href="">Whatsapp</a></div>
-                <div class="linkdecor"><a class="links" href="">Gmail</a></div>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 30px;padding-top: 20px; padding-left: 5px;">
-                <p>Site by Michaela Galbiati</p>
-                <p>&copy MG Dimensional Tech</p>
-            </div>
-
-        </div>
-    </div>
-
-
-    <script>
-
-        $(document).ready(function(){
-            var imagens=[
-            "cartaomg.png",
-            "cartaomkstore.png",
-            "CARTAONOW.png",
-            "exxcartao.png",
-            "advcartao.png",];
-            var index = 0;
-            $('.slide img').attr('src', imagens[index]);
-            setInterval(function(){
-                index++;
-                if(index == imagens.length){
-                    index = 0;
-                }
-                $('.slide img').fadeOut(1000, function(){
-                $('.slide img').attr('src', imagens[index]);
-                $('.slide img').fadeIn(1000)
-            });
-        }, 3000);
-        });
-        $(document).ready(function(){
-            var imagens1=[
-            "cartazmake.png",
-            "cardapio.png",
-            "celularnike.png",
-            "metro.png",
-            "cartaz.png",];
-            var index = 0;
-            $('.slide1 img').attr('src', imagens1[index]);
-            setInterval(function(){
-                index++;
-                if(index == imagens1.length){
-                    index = 0;
-                }
-                $('.slide1 img').fadeOut(1000, function(){
-                $('.slide1 img').attr('src', imagens1[index]);
-                $('.slide1 img').fadeIn(1000)
-            });
-        }, 3000);
-        });
-
-        $(function() {
-
-            // Set up vars
-            var _window = $(window),
-                panels = $('.panel'),
-                panelsY = [];
-
-            // Cache position of each panel
-            $.each(panels, function(i, el) {
-                panelsY.push(panels.eq(i).offset().top);
-            });
-
-            // Bind our function to window scroll
-            _window.bind('scroll', function() {
-                updateWindow();
-            });
-
-            // Update the window
-            function updateWindow() {
-                var y = _window.scrollTop();
-
-                // Loop through our panel positions
-                for (i = 0, l = panels.length; i < l; i++) {
-                    /*
-                        Firstly, we break if we're checking our last panel,
-                        otherwise we compare if he y position is in between
-                        two panels
-                    */
-                    if ((i === l - 1) || (y >= panelsY[i] && y <= panelsY[i+1])) {
-                        break;
-                    }
-                };
-
-                // Update classes
-                panels.not(':eq(' + i + ')').removeClass('panel-fixed');
-                panels.eq(i).addClass('panel-fixed');
-            };
-
-        });
-    </script>
-
+        <noscript><p>Ative o JavaScript para experimentar as paletas e animações.</p></noscript>
+      </div>
+      <div id="canvas" class="canvas" data-palette="solar" aria-hidden="true">
+        <div class="motion-ring"></div><div class="motion-orb"></div><div class="motion-square"></div><span>NOW.</span>
+      </div>
+    </section>
+    <section class="section about" id="sobre">
+      <p class="eyebrow">03 / SOBRE O PROJETO</p>
+      <h2>Design que explora possibilidades.</h2>
+      <p>Inspirado no Studio Now original, este projeto pessoal de Michaela Galbiati explora a psicologia das cores como tema de design, formas geométricas e princípios de motion design. Esta versão utiliza exclusivamente elementos gráficos criados em CSS, sem marcas de terceiros, imagens, fontes externas, vídeos ou áudio.</p>
+      <p>É uma demonstração educacional do trabalho de front-end, sem prestação de serviços, cadastro ou contato comercial.</p>
+    </section>
+  </main>
+  <footer><strong>NOW. STUDIO</strong><span>Projeto de portfólio · Michaela Galbiati</span><a href="#inicio">Voltar ao início</a></footer>
 </body>
 </html>
