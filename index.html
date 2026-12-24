@@ -4,78 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Studio Now — portfólio conceitual de design gráfico, identidade visual e movimento, com composições originais em CSS.">
-  <title>Studio Now | Cor, forma e movimento</title>
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="app.js" defer></script>
+  <title>@@TITLE@@ | Studio Now</title>
+  <link rel="stylesheet" href="/portfolio.css">
+  <script src="/app.js" defer></script>
 </head>
-<body id="inicio">
-  <a class="skip" href="#projetos">Pular para as composições</a>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header>
-    <a class="brand" href="#inicio">NOW<span>.</span><small>STUDIO</small></a>
-    <nav aria-label="Navegação principal"><a href="#projetos">Estudos</a><a href="#motion">Movimento</a><a href="#sobre">Sobre</a></nav>
+    <a class="brand" href="/" aria-label="Studio Now, página inicial">NOW<span>.</span><small>STUDIO</small></a>
+    <nav aria-label="Navegação principal">@@NAV@@</nav>
   </header>
-  <main>
-    <section class="hero">
-      <div>
-        <p class="eyebrow">STUDIO NOW / PROJETO CONCEITUAL</p>
-        <h1>Cor.<br>Forma.<br><em>Movimento.</em></h1>
-        <p class="intro">Um laboratório visual de design gráfico. Explore como formas, contrastes e ritmos transformam uma composição.</p>
-        <a class="button" href="#projetos">Explorar estudos</a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-grid"></div><div class="art-orb"></div><div class="art-block"></div><div class="art-ring"></div>
-        <span>N<span>O</span>W.</span><small>ESTUDO VISUAL Nº 01</small>
-      </div>
-    </section>
-    <section class="section" id="projetos">
-      <div class="section-head">
-        <div><p class="eyebrow">01 / PORTFÓLIO CONCEITUAL</p><h2>Estudos de design</h2></div>
-        <p>Peças ilustrativas desenvolvidas em HTML e CSS para demonstrar os princípios do projeto original. Não representam clientes, trabalhos contratados ou campanhas reais.</p>
-      </div>
-      <div class="gallery">
-        <article class="card">
-          <div class="poster visual" aria-hidden="true"><div class="poster-circle"></div><span>FORMA<br><i>EM FOCO.</i></span><small>ESTUDO / 01</small></div>
-          <div class="card-copy"><p class="label">PUBLICIDADE · COMPOSIÇÃO</p><h3>Forma em foco</h3><p>Estudo de hierarquia visual, tipografia e contraste em um cartaz abstrato.</p></div>
-        </article>
-        <article class="card">
-          <div class="identity visual" aria-hidden="true"><div class="identity-card"><span>n<span class="dot">.</span></span><small>ESTÚDIO CONCEITUAL</small></div><div class="identity-card second"><div class="identity-mark"></div><small>01 / IDENTIDADE</small></div></div>
-          <div class="card-copy"><p class="label">IDENTIDADE VISUAL · CARTÕES</p><h3>Uma marca, várias formas</h3><p>Exercício de consistência gráfica aplicado a cartões conceituais, sem dados pessoais.</p></div>
-        </article>
-        <article class="card">
-          <div class="color visual" aria-hidden="true"><div></div><div></div><div></div><span>RITMO<br>DE COR.</span></div>
-          <div class="card-copy"><p class="label">DIREÇÃO DE ARTE · COR</p><h3>Ritmo de cor</h3><p>Composição geométrica em que blocos e intervalos definem o ritmo visual.</p></div>
-        </article>
-      </div>
-    </section>
-    <section class="motion-section" id="motion">
-      <div class="motion-copy">
-        <p class="eyebrow">02 / INTERAÇÃO</p>
-        <h2>O movimento muda a percepção.</h2>
-        <p>Experimente paletas e uma animação geométrica. O movimento só é iniciado por você e pode ser interrompido a qualquer momento.</p>
-        <div id="controls" hidden>
-          <fieldset><legend>Paleta de cores</legend>
-            <div class="swatches">
-              <button type="button" data-palette="solar" class="swatch solar" aria-pressed="true">Solar</button>
-              <button type="button" data-palette="violet" class="swatch violet" aria-pressed="false">Violeta</button>
-              <button type="button" data-palette="ocean" class="swatch ocean" aria-pressed="false">Oceano</button>
-            </div>
-          </fieldset>
-          <button id="toggle" class="button" type="button" aria-pressed="false">Iniciar movimento</button>
-          <p id="status" role="status" aria-live="polite">Paleta Solar. Movimento pausado.</p>
-        </div>
-        <noscript><p>Ative o JavaScript para experimentar as paletas e animações.</p></noscript>
-      </div>
-      <div id="canvas" class="canvas" data-palette="solar" aria-hidden="true">
-        <div class="motion-ring"></div><div class="motion-orb"></div><div class="motion-square"></div><span>NOW.</span>
-      </div>
-    </section>
-    <section class="section about" id="sobre">
-      <p class="eyebrow">03 / SOBRE O PROJETO</p>
-      <h2>Design que explora possibilidades.</h2>
-      <p>Inspirado no Studio Now original, este projeto pessoal de Michaela Galbiati explora a psicologia das cores como tema de design, formas geométricas e princípios de motion design. Esta versão utiliza exclusivamente elementos gráficos criados em CSS, sem marcas de terceiros, imagens, fontes externas, vídeos ou áudio.</p>
-      <p>É uma demonstração educacional do trabalho de front-end, sem prestação de serviços, cadastro ou contato comercial.</p>
-    </section>
+  <main id="conteudo" tabindex="-1">
+@@BODY@@
   </main>
-  <footer><strong>NOW. STUDIO</strong><span>Projeto de portfólio · Michaela Galbiati</span><a href="#inicio">Voltar ao início</a></footer>
+  <footer><strong>NOW. STUDIO</strong><span>Projeto de portfólio · Michaela Galbiati</span><a href="/">Voltar ao início</a></footer>
 </body>
 </html>

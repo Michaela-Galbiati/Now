@@ -1,12 +1,32 @@
-"""Export the self-contained Studio Now concept (no legacy media)."""
+"""Export seven static pages and local assets, excluding all legacy media."""
 from pathlib import Path
 import shutil
+from content import HOME, LAB, ABOUT_PAGE, STUDIES, catalog, detail
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
-FILES = ("index.html", "portfolio.css", "app.js", "LICENSE")
+TEMPLATE = (ROOT / "index.html").read_text(encoding="utf-8")
+NAV = [("/", "Início"), ("/estudos/", "Estudos"), ("/laboratorio/", "Laboratório"), ("/sobre/", "Sobre")]
+PAGES = [
+    ("/", "Cor, forma e movimento", HOME),
+    ("/estudos/", "Estudos de design", catalog()),
+    ("/laboratorio/", "Laboratório visual", LAB),
+    ("/sobre/", "Sobre o projeto", ABOUT_PAGE),
+]
+for idx, study in enumerate(STUDIES):
+    PAGES.append(("/estudos/" + study["slug"] + "/", study["title"], detail(study, STUDIES[(idx + 1) % len(STUDIES)])))
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir()
-for name in FILES:
+for route, title, body in PAGES:
+    nav = []
+    for href, label in NAV:
+        selected = ' aria-current="page"' if route == href else ' aria-current="location"' if href == "/estudos/" and route.startswith(href) else ""
+        nav.append(f'<a href="{href}"{selected}>{label}</a>')
+    path = OUT / route.strip("/") / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(TEMPLATE.replace("@@TITLE@@", title).replace("@@NAV@@", "".join(nav)).replace("@@BODY@@", body), encoding="utf-8")
+for name in ("portfolio.css", "app.js", "LICENSE"):
     shutil.copy2(ROOT / name, OUT / name)
-print(f"Built {len(FILES)} files ({sum((OUT / f).stat().st_size for f in FILES):,} bytes) in {OUT}")
+files = sorted(p for p in OUT.rglob("*") if p.is_file())
+print(f"Built {len(files)} files ({sum(f.stat().st_size for f in files):,} bytes) in {OUT}")
