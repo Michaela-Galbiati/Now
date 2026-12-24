@@ -7,8 +7,8 @@ As composições desta versão foram criadas em HTML/CSS para demonstração de 
 ## Experiência
 
 - Layout responsivo e navegação por teclado.
-- Três estudos visuais ilustrativos construídos em CSS.
-- Laboratório interativo de paletas e animação que inicia somente sob ação do usuário.
+- Catálogo de três estudos visuais com páginas independentes de processo, decisões gráficas, paleta e variação.
+- Laboratório interativo de paleta, composição, velocidade e comparação de duas amostras estáticas em memória. A animação inicia somente sob ação do usuário.
 - Respeito à preferência de movimento reduzido, com botão de animação desabilitado nesse modo.
 - Sem fontes externas, mídia, cadastro, rastreamento ou contato comercial.
 
@@ -21,14 +21,27 @@ python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Acesse http://localhost:8000.
+Acesse http://localhost:8000. Todas as rotas possuem HTML próprio e são acessíveis diretamente, inclusive após recarregar a página.
+
+| Rota | Conteúdo |
+| --- | --- |
+| `/` | Início |
+| `/estudos/` | Catálogo |
+| `/estudos/forma-em-foco/` | Composição |
+| `/estudos/uma-marca-varias-formas/` | Identidade visual |
+| `/estudos/ritmo-de-cor/` | Direção de arte |
+| `/laboratorio/` | Configuração e comparação visual |
+| `/sobre/` | Sobre o projeto |
+
+A publicação estática deve usar apenas `dist/`. Não há roteamento pelo servidor ou dependência externa; cada diretório contém seu próprio `index.html`.
 
 ## Estrutura
 
-- `index.html`: conteúdo e elementos semânticos.
+- `index.html`: modelo semântico comum, renderizado durante o build.
+- `scripts/content.py`: conteúdo específico das sete páginas.
 - `portfolio.css`: identidade visual, composições e animações.
-- `app.js`: interação de paletas e controle de movimento.
-- `scripts/build.py`: exporta apenas a versão estática para `dist/`.
+- `app.js`: controles do laboratório, comparação e respeito a movimento reduzido.
+- `scripts/build.py`: exporta sete documentos HTML e os três arquivos locais de suporte, exclusivamente, para `dist/`.
 - `tests/smoke.py`: teste no Chromium.
 
 Os materiais visuais, fontes e vídeos históricos continuam preservados no repositório original, mas não são carregados nem incluídos no artefato de publicação.
