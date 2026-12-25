@@ -7,9 +7,9 @@ base = os.getenv("BASE_URL", "http://localhost:8000").rstrip("/")
 options = {}
 if os.getenv("CHROMIUM_PATH"):
     options["executable_path"] = os.environ["CHROMIUM_PATH"]
-routes = ["/", "/estudos/", "/estudos/forma-em-foco/", "/estudos/uma-marca-varias-formas/",
-          "/estudos/ritmo-de-cor/", "/laboratorio/", "/sobre/"]
 root = Path(__file__).resolve().parents[1]
+routes = ["/" if f.parent == root/"dist" else "/" + str(f.parent.relative_to(root/"dist")) + "/" for f in sorted((root/"dist").rglob("index.html"))]
+assert len(routes) == 20
 expected_files = {route.strip("/") + "/index.html" if route != "/" else "index.html" for route in routes} | {"portfolio.css", "app.js", "LICENSE"}
 assert {str(p.relative_to(root/"dist")) for p in (root/"dist").rglob("*") if p.is_file()} == expected_files
 
@@ -35,7 +35,7 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, width)
         assert page.reload().status == 200
         assert page.url == base + route
-    assert len(titles) == len(headings) == 7
+    assert len(titles) == len(headings) == 20
     page.goto(base + "/")
     page.keyboard.press("Tab")
     expect(page.locator(".skip")).to_be_focused()
@@ -43,7 +43,12 @@ with sync_playwright() as p:
     expect(page.locator("#conteudo")).to_be_focused()
     page.locator("nav a[href='/estudos/']").click()
     expect(page).to_have_url(base + "/estudos/")
-    expect(page.locator(".card")).to_have_count(3)
+    expect(page.locator(".card")).to_have_count(12)
+    page.locator("#project-search").fill("embalagem")
+    expect(page.locator(".card:visible")).to_have_count(1)
+    expect(page.locator(".card:visible h3")).to_contain_text("Pulso")
+    page.locator("#clear-filters").click()
+    expect(page.locator(".card:visible")).to_have_count(12)
     page.get_by_role("link", name="Forma em foco").click()
     expect(page).to_have_url(base + "/estudos/forma-em-foco/")
     expect(page.locator(".palette-list li")).to_have_count(4)
@@ -96,6 +101,31 @@ with sync_playwright() as p:
     for width in (375,768,1280):
         page.set_viewport_size({"width":width,"height":812})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(base+"/conceitos/cor/")
+    expect(page.locator("#contrast-status")).to_contain_text("Contraste:")
+    initial=page.locator("#contrast-status").inner_text()
+    page.locator("#contrast-bg").select_option("#23212B")
+    expect(page.locator("#contrast-status")).to_have_text("Contraste: 1,00:1")
+    page.locator("#contrast-fg").select_option("#FFF7DD")
+    assert page.locator("#contrast-status").inner_text()!=initial
+    page.goto(base+"/conceitos/forma/")
+    page.get_by_role("button",name="Diagonal").click()
+    expect(page.locator("#form-preview")).to_have_attribute("data-layout","diagonal")
+    page.goto(base+"/conceitos/movimento/")
+    expect(page.locator("#concept-motion-toggle")).to_be_disabled()
+    page.emulate_media(reduced_motion="no-preference")
+    page.locator("#concept-motion-toggle").click()
+    expect(page.locator("#motion-experiment")).to_have_class("visual motion-experiment active")
+    page.locator("#concept-motion-toggle").click()
+    expect(page.locator("#motion-experiment")).to_have_class("visual motion-experiment")
+    page.goto(base+"/estudos/intervalo-editorial/")
+    zoom=page.locator(".zoom-art").first
+    zoom.click()
+    expect(page.locator("#art-modal")).to_be_visible()
+    expect(page.locator("#art-modal-content .art-editorial")).to_have_count(1)
+    page.keyboard.press("Escape")
+    expect(page.locator("#art-modal")).not_to_be_visible()
+    expect(zoom).to_be_focused()
     if os.getenv("SCREENSHOT_DIR"):
         page.screenshot(path=os.path.join(os.environ["SCREENSHOT_DIR"],"lab-desktop.png"),full_page=True)
         page.goto(base + "/estudos/forma-em-foco/")
@@ -105,4 +135,5 @@ with sync_playwright() as p:
     assert all(url.startswith(base + "/") for url in requests), requests
     assert not errors, errors
     browser.close()
-print("Seven deep links, unique titles/headings, desktop and mobile, keyboard, history, lab, sample comparison, reduced motion, allowlist, local-only requests: OK")
+print("Twenty deep links, 12 studies, three concept experiments, artwork modal, unique titles/headings, desktop and mobile, keyboard, history, lab, sample comparison, reduced motion, allowlist, local-only requests: OK")
+

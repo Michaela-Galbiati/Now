@@ -94,3 +94,76 @@ ABOUT_PAGE = '''
 <div class="gallery"><article class="card card-copy"><p class="label">01 / PESQUISA</p><h3>Observar</h3><p>Escolher relações entre proporção, contraste e repetição antes de combinar efeitos.</p></article><article class="card card-copy"><p class="label">02 / EXPLORAÇÃO</p><h3>Comparar</h3><p>Construir variações e reconhecer o que muda quando apenas uma característica é alterada.</p></article><article class="card card-copy"><p class="label">03 / ENTREGA</p><h3>Documentar</h3><p>Explicar as escolhas e criar páginas responsivas, acessíveis por teclado e sem movimento automático.</p></article></div></section>
 <section class="section next-strip"><div><p class="eyebrow">TECNOLOGIA</p><h2>Uma experiência independente.</h2><p class="intro">HTML estático, CSS e JavaScript nativo. Nenhum recurso externo, cadastro ou rastreamento.</p></div><a class="button" href="/estudos/">Explorar os estudos →</a></section>
 '''
+
+
+# Expanded edition: the original hero, first three visuals, styles and lab are preserved.
+from expansion import NEW_STUDIES, PILLARS
+from html import escape as esc
+
+STUDIES += NEW_STUDIES
+for study,category,application in zip(STUDIES[:3],["PUBLICIDADE","IDENTIDADE VISUAL","DIREÇÃO DE ARTE"],[
+ "Cartaz de divulgação conceitual: hierarquia de texto e forma para leitura em diferentes tamanhos.",
+ "Sistema gráfico conceitual: marca tipográfica, cartões e linguagem visual consistente.",
+ "Direção de arte conceitual: ritmo, repetição e variações cromáticas para peças editoriais e digitais."
+]):
+ study["category"]=category
+ study["application"]=application
+
+def new_card(study):
+ return f'''<article class="card project-card" data-project data-category="{esc(study['category'])}" data-search="{esc(study['title']+' '+study['tag']+' '+study['lead']+' '+study['application'])}">
+ <a href="/estudos/{study['slug']}/" class="visual-link" aria-hidden="true" tabindex="-1">{study["visual"]}</a>
+ <div class="card-copy"><p class="label">{esc(study['tag'])}</p><h3><a href="/estudos/{study['slug']}/">{esc(study['title'])} <span aria-hidden="true">↗</span></a></h3><p>{esc(study['lead'])}</p></div></article>'''
+
+def original_cards():
+ # preserve exact original artwork markup; add filter metadata to outer cards only.
+ cards=CARDS
+ for study in STUDIES[:3]:
+  cards=cards.replace('<article class="card">',f'<article class="card project-card" data-project data-category="{esc(study["category"])}" data-search="{esc(study["title"]+" "+study["tag"]+" "+study["lead"])}">',1)
+ return cards
+
+EXTRA_CARDS='<div class="gallery extra-gallery">'+''.join(new_card(s) for s in NEW_STUDIES)+'</div>'
+ALL_CARDS=original_cards().rsplit('</div>',1)[0]+''.join(new_card(s) for s in NEW_STUDIES)+'</div>'
+def pillar_cards():
+ symbols=['<span class="pillar-swatches"><i></i><i></i><i></i></span>','<span class="pillar-shapes"><i></i><i></i><i></i></span>','<span class="pillar-frames"><i></i><i></i><i></i></span>']
+ return '<div class="pillar-grid">'+''.join(f'''<a class="pillar" href="/conceitos/{key}/">{symbols[i]}<span class="eyebrow">0{i+1} / CONCEITO</span><h3>{title} <span>↗</span></h3><p>{heading}</p></a>''' for i,(key,title,heading,_,_,_) in enumerate(PILLARS))+'</div>'
+
+def concepts():
+ return '''<section class="section page-head"><p class="eyebrow">DIREÇÃO DE ARTE / PRINCÍPIOS</p><h1>Cor. Forma. Movimento.</h1><p class="intro">Três dimensões que se encontram na criação visual. Descubra como o contraste, a composição e o tempo ajudam a transmitir uma ideia.</p></section>'''+f'<section class="section">{pillar_cards()}</section>'+'''<section class="section next-strip"><div><p class="eyebrow">NA PRÁTICA</p><h2>Experimente antes de decidir.</h2><p class="intro">O laboratório permite combinar as três dimensões; compare duas amostras e observe o que muda.</p></div><a class="button" href="/laboratorio/">Abrir laboratório →</a></section>'''
+
+def color_demo():
+ return '''<section class="section concept-demo"><div class="demo-copy"><p class="eyebrow">EXPERIMENTO / CONTRASTE</p><h2>O mesmo texto, outra leitura.</h2><p>Alterne fundo e cor do texto para observar como os pares cromáticos afetam a legibilidade.</p><div id="contrast-controls" class="demo-controls" hidden><label>Fundo<select id="contrast-bg"><option value="#E7FF98">Lima</option><option value="#FB8B6D">Coral</option><option value="#C3A1F8">Lilás</option><option value="#23212B">Noite</option></select></label><label>Texto<select id="contrast-fg"><option value="#23212B">Noite</option><option value="#FFF7DD">Marfim</option><option value="#4D337D">Roxo profundo</option></select></label><p id="contrast-status" role="status">Contraste: —</p><small>A razão mede luminosidade relativa. Não é uma avaliação completa de acessibilidade.</small></div></div><div class="contrast-preview" id="contrast-preview" style="background:#E7FF98;color:#23212B"><strong>LEIA<br>COM<br>CLAREZA<span>.</span></strong><small>ESTUDO / COR</small></div></section>'''
+
+def form_demo():
+ return '''<section class="section concept-demo"><div class="demo-copy"><p class="eyebrow">EXPERIMENTO / EQUILÍBRIO</p><h2>Uma forma, três arranjos.</h2><p>Troque a disposição de círculo, quadrado e anel. As cores permanecem iguais; a posição modifica a relação entre os elementos.</p><div class="option-group swatches" id="form-controls" hidden><button type="button" data-composition="balanced" aria-pressed="true">Equilíbrio</button><button type="button" data-composition="diagonal" aria-pressed="false">Diagonal</button><button type="button" data-composition="centered" aria-pressed="false">Central</button></div><p id="form-status" role="status">Composição em equilíbrio.</p></div><div class="canvas form-preview" id="form-preview" data-palette="solar" data-layout="balanced" aria-hidden="true"><div class="motion-ring"></div><div class="motion-orb"></div><div class="motion-square"></div><span>NOW.</span></div></section>'''
+
+def movement_demo():
+ return '''<section class="section concept-demo"><div class="demo-copy"><p class="eyebrow">EXPERIMENTO / TEMPO</p><h2>Da pausa ao movimento.</h2><p>Este gesto usa as mesmas formas e cores do Studio Now. Você escolhe quando iniciar e parar, com respeito à preferência de movimento reduzido.</p><button class="button" id="concept-motion-toggle" type="button" aria-pressed="false" hidden>Iniciar sequência</button><p id="movement-status" role="status">Sequência pausada.</p><a class="secondary" href="/laboratorio/">Controle de velocidade e paleta ↗</a></div><div class="visual motion-experiment" id="motion-experiment" aria-hidden="true"><i></i><i></i><i></i><b>R<br>I<br>T<br>M<br>O.</b></div></section>'''
+
+def pillar_page(pillar):
+ key,title,heading,lead,principles,related=pillar
+ demo={"cor":color_demo,"forma":form_demo,"movimento":movement_demo}[key]()
+ return f'''<section class="section page-head"><p class="crumb"><a href="/conceitos/">Conceitos</a> / {title}</p><p class="eyebrow">STUDIO NOW / {title.upper()}</p><h1>{heading}</h1><p class="intro">{lead}</p></section>
+ <section class="section principle-grid">{"".join(f'<article class="principle"><p class="label">0{i+1} / PRINCÍPIO</p><h2>{h}</h2><p>{p}</p></article>' for i,(h,p) in enumerate(principles))}</section>{demo}
+ <section class="section"><div class="section-head"><div><p class="eyebrow">APLICAÇÃO</p><h2>Veja nos projetos.</h2></div><p>O conceito se encontra nas escolhas de direção visual dos estudos.</p></div><div class="gallery">{"".join(new_card(next(s for s in STUDIES if s["slug"]==slug)) for slug in related)}</div><a class="secondary" href="/conceitos/">Ver todos os conceitos →</a></section>'''
+
+_base_detail = detail
+def detail(study,next_study):
+ result=_base_detail(study,next_study)
+ result=result.replace('<h1>'+study["title"]+'</h1><p class="intro">'+study["lead"]+'</p>',f'<h1>{study["title"]}</h1><p class="intro">{study["lead"]}</p><div class="project-brief"><p class="eyebrow">CAMPO DE APLICAÇÃO / CONCEITO</p><p>{study["application"]}</p></div>')
+ result=result.replace('</figcaption></figure>','</figcaption><button class="secondary zoom-art" type="button" hidden>Ampliar composição ↗</button></figure>')
+ result=result.replace('Composição original de demonstração, construída em CSS.','Composição gráfica original — estudo conceitual.').replace('Variação do mesmo sistema visual; não representa campanha ou cliente.','Segunda composição — variação do mesmo sistema visual.')
+ return result
+
+def catalog():
+ options=''.join(f'<option value="{esc(x)}">{esc(x.title())}</option>' for x in sorted({s["category"] for s in STUDIES}))
+ return f'''<section class="section page-head"><p class="eyebrow">01 / PORTFÓLIO DE CRIAÇÃO</p><h1>Estudos de design.</h1><p class="intro">12 estudos conceituais com composições gráficas originais, processos, paletas, aplicações possíveis e variações.</p></section>
+ <section class="section catalog"><div class="catalog-tools" hidden><label>Buscar projetos<input type="search" id="project-search" placeholder="Ex.: embalagem, interface, cor" maxlength="100"></label><label>Área de design<select id="project-category"><option value="all">Todas as áreas</option>{options}</select></label><button type="button" class="secondary" id="clear-filters">Limpar</button></div><p id="project-count" role="status">12 projetos</p>{ALL_CARDS}<div id="project-empty" hidden><h2>Nenhum projeto encontrado</h2><p>Experimente outra área ou termo.</p></div>
+ <div class="note"><strong>Sobre as peças:</strong> estudos autorais de portfólio, sem clientes, trabalhos contratados ou campanhas reais.</div></section>
+ <section class="section next-strip"><div><p class="eyebrow">EXPERIMENTE</p><h2>Da observação à criação.</h2><p class="intro">Explore como cor, forma e movimento atuam antes de decidir uma direção visual.</p></div><a class="button" href="/conceitos/">Explorar conceitos →</a></section>'''
+
+HOME=HOME.replace('Três maneiras de olhar.','Três maneiras de olhar.').replace('Explore os estudos completos, suas escolhas de composição, paletas e variações.','Os três estudos originais do Studio Now: composição, identidade e ritmo visual.').replace('Ver catálogo de estudos →','Ver os 12 projetos →')
+HOME=HOME.replace('<section class="section next-strip"><div><p class="eyebrow">02 / INTERAÇÃO</p>',f'''<section class="section new-projects"><div class="section-head"><div><p class="eyebrow">NOVA COLEÇÃO / 04–12</p><h2>Mais campos de criação.</h2></div><p>Nove novos projetos: da capa de revista ao produto digital, do cartaz à sinalização. A mesma linguagem visual, em aplicações diferentes.</p></div>{EXTRA_CARDS}<a class="secondary" href="/estudos/">Explorar catálogo completo →</a></section>
+ <section class="section"><div class="section-head"><div><p class="eyebrow">COMO O DESIGN ATUA</p><h2>Cor, forma e movimento.</h2></div><p>Descubra o raciocínio por trás das composições e experimente cada princípio.</p></div>{pillar_cards()}</section>
+ <section class="section next-strip"><div><p class="eyebrow">02 / INTERAÇÃO</p>''',1)
+HOME=HOME.replace('Um laboratório visual de design gráfico. Explore como formas, contrastes e ritmos transformam uma composição.','Um estúdio experimental de design gráfico, direção de arte e interfaces. Explore como formas, contrastes e ritmos transformam uma composição.')
+ABOUT_PAGE=ABOUT_PAGE.replace('Esta versão utiliza exclusivamente elementos gráficos criados em CSS, sem marcas de terceiros, imagens, fontes externas, vídeos ou áudio.','As doze composições são criações gráficas autorais em HTML/CSS, com estudos de aplicação e variações; sem marcas de terceiros, fontes externas, vídeo ou áudio.').replace('as páginas dos estudos e as variáveis podem ser exploradas no laboratório.','as páginas de doze estudos conceituais; as variáveis podem ser exploradas no laboratório e nas páginas de cor, forma e movimento.')
