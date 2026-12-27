@@ -29,7 +29,7 @@ for route, title, body in PAGES:
     path = OUT / route.strip("/") / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(TEMPLATE.replace("@@TITLE@@", title).replace("@@NAV@@", "".join(nav)).replace("@@BODY@@", body), encoding="utf-8")
-for name in ("portfolio.css", "app.js", "LICENSE"):
+for name in ("portfolio.css", "app.js", "LICENSE","favicon.png"):
     shutil.copy2(ROOT / name, OUT / name)
 files = sorted(p for p in OUT.rglob("*") if p.is_file())
 print(f"Built {len(files)} files ({sum(f.stat().st_size for f in files):,} bytes) in {OUT}")
